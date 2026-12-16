@@ -179,7 +179,7 @@ read_aln <- function(file) {
 #'
 #' @param phylo_tree an object of class [ape::phylo].
 #' @param age a string that determines the way the age of the nodes are
-#' calculated (default "branch-length").
+#' calculated (default "tip-to-root").
 #'
 #' * "branch-length" : Root's age = NA, branch-length from the parent branch
 #' * "root-to-tip" : Root's age = 0.0, cumulative branch-length from root
@@ -188,7 +188,7 @@ read_aln <- function(file) {
 #' @return A TreePPL json str
 #'
 #' @export
-tp_phylo_to_tpjson <- function(phylo_tree, age = "") {
+tp_phylo_to_tpjson <- function(phylo_tree, age = "tip-to-root") {
   name <- "tree"
   root_tree <- tp_phylo_to_tppl_tree(phylo_tree)
 
